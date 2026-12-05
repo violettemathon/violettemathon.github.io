@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>violette mathon.</title>
+<meta name="description" content="Portfolio de Violette Mathon — étudiante en BUT information-communication, parcours publicité. Rouje, Maison Paloma (Chanel), On × Oatly, Granola, Tupperware.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: éditorial, sobre, en minuscules — même grammaire que le portfolio d'Ethel Audouard
+   IDEA: une planche de magazine : filets noirs, grand nom, vignettes de projets, fiches projet
+   PICTURE: le nom géant avec le portrait posé dessus, puis les visuels des projets
+   COLOUR and TYPE: papier #F4F4F2, encre #121211, accent bleu ardoise (celui du PDF de Violette) ; Inter Tight + IBM Plex Mono
+   LAYOUT: accueil (héro, projets bandes/grille/liste, à propos, contact) · une page par projet · page cv */
+:root{--paper:#F4F4F2;--ink:#121211;--mute:#85857F;--rule:#121211;--soft:#E4E4E0;--dot:#5B7F97;--sans:"Inter Tight","Helvetica Neue",Helvetica,Arial,sans-serif;--mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;color-scheme:light}
+*{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.45;padding-inline:max(16px,env(safe-area-inset-left,0px));-webkit-font-smoothing:antialiased;overflow-x:clip}
+.wrap{padding-inline:clamp(0px,1.6vw,24px)}a{color:inherit;text-decoration:none}img{max-width:100%;display:block}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}:focus-visible{outline:2px solid var(--dot);outline-offset:3px}
+.mono{font-family:var(--mono);font-size:11px;letter-spacing:.04em;text-transform:uppercase;line-height:1.35}
+.dot{display:inline-block;width:.17em;height:.17em;border-radius:50%;background:var(--dot);margin-left:.04em}
+.rv{opacity:0}.rv.in{opacity:1;animation:reveal .9s cubic-bezier(.2,.7,.1,1) both;animation-delay:var(--d,0ms)}
+@keyframes reveal{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:none}}
+@keyframes rise{from{transform:translateY(.18em)}to{transform:none}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+.top{position:sticky;top:0;z-index:5;background:var(--paper);display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:16px;padding-block:14px}
+.brand{font-weight:500;font-size:15px;letter-spacing:-.02em}.brand .dot{width:.42em;height:.42em;margin-left:.15em}
+.top .mid{color:var(--mute)}.top nav{justify-self:end;display:flex;gap:18px;align-items:center}.top nav a:hover{color:var(--dot)}
+.navcv{background:var(--ink);color:var(--paper);padding:2px 8px;border-radius:99px}.navcv:hover{background:var(--dot);color:var(--paper)!important}
+@media(max-width:620px){.top{grid-template-columns:1fr auto}.top .mid{display:none}.top nav{gap:12px}}
+</style>
+<header class="top wrap">
+  <a class="brand" href="#index">violette mathon<span class="dot"></span></a>
+  <span class="mid mono">portfolio 2026 · paris <span id="clock"></span></span>
+  <nav class="mono" aria-label="sections"><a href="#index" data-go="projets">projets</a><a href="#index" data-go="apropos">à propos</a><a href="#index" data-go="contact">contact</a><a class="navcv" href="#cv">cv</a></nav>
+</header>
+
+<main id="app" class="wrap"></main>
+
+<style>
+footer{display:flex;justify-content:space-between;gap:16px;padding-block:14px 26px;color:var(--mute)}
+/* index */
+.hero{padding-block:clamp(40px,9vw,120px) clamp(28px,4vw,56px);display:grid;gap:clamp(20px,3vw,40px)}
+.hero-meta{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}.hero-meta p{margin:0;max-width:34ch}.hero-meta .r{text-align:right;margin-left:auto;max-width:none}
+.namebox{position:relative;--pw:clamp(96px,15vw,250px);--fs:clamp(54px,15.5vw,270px);padding-top:max(0px,calc(var(--pw)*1.25 - var(--fs)*.8 + clamp(12px,2vw,28px)))}
+.name{margin:0;font-weight:500;font-size:var(--fs);line-height:.8;letter-spacing:-.065em}
+.name>span{display:block;}.name .le{display:inline}.name .kv{letter-spacing:-.01em}.hero-meta b{font-weight:600}.name>span{animation:rise .9s cubic-bezier(.2,.7,.1,1) both}.name .l2{text-align:right;animation-delay:.08s;white-space:nowrap}
+.portrait{position:absolute;right:0;top:0;width:var(--pw);aspect-ratio:4/5;background:var(--soft);z-index:1;overflow:hidden}
+.portrait img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.12);transition:filter .5s}.portrait:hover img{filter:none}
+.bar{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;border-top:2px solid var(--rule);padding-top:14px;margin-bottom:18px}
+.bar h2,.about h2{margin:0;font-size:clamp(28px,3.6vw,46px);font-weight:500;letter-spacing:-.045em;line-height:1}
+.bar h2 sup{font-size:.36em;letter-spacing:0;margin-left:.15em;vertical-align:top;position:relative;top:.2em}
+.toggle{display:flex;gap:clamp(14px,3vw,40px);font-size:clamp(20px,2.4vw,30px);letter-spacing:-.04em;font-weight:500}
+.toggle button{color:var(--mute);transition:color .2s}.toggle button[aria-pressed=true],.toggle button:hover{color:var(--ink)}
+.media{overflow:hidden;background:var(--c)}.media img{width:100%;height:100%;object-fit:cover}
+.fit .media img,.media.fit img{object-fit:contain;background:#fff}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}
+.tile{display:flex;flex-direction:column;gap:8px;padding-bottom:22px}.tile .media{aspect-ratio:4/5}
+.tile .media img{transition:transform .6s cubic-bezier(.2,.7,.1,1)}.tile:hover .media img{transform:scale(1.035)}
+.cap{display:flex;justify-content:space-between;gap:10px}.cap b{font-family:var(--sans);font-weight:500;font-size:16px;letter-spacing:-.025em;text-transform:none}.cap span{color:var(--mute);text-align:right}
+.strips{display:flex;gap:6px;height:clamp(380px,64vh,660px)}
+.strip{flex:1 1 0;position:relative;overflow:hidden;transition:flex-grow .6s cubic-bezier(.2,.7,.1,1)}.strip.on{flex-grow:6}
+.strip .media{position:absolute;inset:0}
+.strip::after{content:"";position:absolute;inset:auto 0 0;height:45%;background:linear-gradient(transparent,rgba(0,0,0,.55));pointer-events:none}
+.strip .lab{position:absolute;left:16px;bottom:14px;right:16px;color:#fff;z-index:1;opacity:0;transition:opacity .3s;display:flex;flex-direction:column;gap:4px}
+.strip.on .lab{opacity:1}.strip .lab b{font-size:clamp(20px,2vw,30px);letter-spacing:-.035em;font-weight:500;line-height:1}
+.list{border-bottom:2px solid var(--rule)}
+.row{display:grid;grid-template-columns:3.2rem 1.4rem minmax(0,1fr) auto 9rem;align-items:center;gap:clamp(10px,1.6vw,22px);border-top:2px solid var(--rule);padding:10px 8px;transition:background .15s,color .15s}
+.row:first-child{border-top:0}.row .n{font-size:clamp(22px,2.6vw,36px);letter-spacing:-.05em;font-weight:500}
+.row .sq{width:1.1rem;height:1.1rem;background:var(--c)}
+.row .t{font-size:clamp(22px,3.2vw,44px);letter-spacing:-.05em;font-weight:500;line-height:1.05}
+.row .tags{display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-end}.row .cadre{text-align:right;font-size:14px;letter-spacing:-.02em}
+.row:hover,.row:focus-visible{background:var(--c);color:var(--t)}.row:hover .sq{background:var(--t)}
+.peek{position:fixed;left:0;top:0;width:220px;aspect-ratio:4/5;pointer-events:none;z-index:20;opacity:0;transition:opacity .15s;background:#fff}
+.peek.on{opacity:1}.peek img{width:100%;height:100%;object-fit:cover}
+.about{border-top:2px solid var(--rule);margin-top:clamp(60px,8vw,120px);padding-block:18px 40px;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(28px,5vw,80px)}
+.about h2{margin-bottom:20px}
+.about .bio{font-size:clamp(22px,2.4vw,32px);letter-spacing:-.035em;line-height:1.12;font-weight:500;margin:0;max-width:26ch;text-wrap:balance}
+.about .bio em{font-style:normal;color:var(--mute)}
+.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;align-content:start;padding-top:6px}
+.cols h3{margin:0 0 10px}.cols ul{list-style:none;margin:0;padding:0;font-size:14px;line-height:1.3;letter-spacing:-.015em}.cols ul+ul{margin-top:12px}.cols .m{color:var(--mute)}
+.contact{border-top:2px solid var(--rule);padding-block:18px 28px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px;align-items:end}
+.contact h3{margin:0 0 10px}
+.contact .mail{font-size:clamp(26px,5.4vw,80px);letter-spacing:-.06em;font-weight:500;line-height:1;overflow-wrap:anywhere;user-select:all}
+.contact .side{display:flex;flex-direction:column;align-items:flex-end;gap:8px;text-align:right}
+.copy{border:1px solid var(--ink);border-radius:99px;padding:8px 14px;min-height:36px}.copy:hover{background:var(--ink);color:var(--paper)}
+@media(max-width:980px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.row{grid-template-columns:2.6rem 1rem minmax(0,1fr) 7rem}.row .tags{display:none}.about{grid-template-columns:1fr}}
+@media(max-width:620px){.grid{grid-template-columns:1fr}.row{grid-template-columns:2.2rem .8rem minmax(0,1fr)}.row .cadre{display:none}
+.strips{flex-direction:column;height:auto;gap:4px}.strip,.strip.on{flex:0 0 auto;height:96px}.strip .lab{opacity:1}
+.contact{grid-template-columns:1fr}.contact .side{align-items:flex-start;text-align:left}.hero-meta .r{text-align:left;margin-left:0}.namebox{--pw:96px}.peek{display:none}}
+/* project page */
+.ptop{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding-block:4px 20px}.ptop .back:hover{color:var(--dot)}.ptop .r{text-align:right;color:var(--mute)}
+.phead{display:flex;justify-content:space-between;align-items:flex-start;gap:20px;border-top:2px solid var(--rule);padding-top:14px}
+.phead h1,.phead .pnum{margin:0;font-size:clamp(38px,6.4vw,104px);font-weight:500;letter-spacing:-.06em;line-height:.9}
+.phead h1{max-width:14ch;text-wrap:balance}.phead .pnum{display:flex;align-items:flex-start;gap:.12em}
+.phead .pnum i{width:.36em;height:.36em;background:var(--c);display:inline-block;margin-top:.1em}
+.pbody{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(20px,3vw,44px);margin-top:clamp(24px,3vw,44px)}
+.pcover{aspect-ratio:16/9;overflow:hidden;background:#fff}.pcover img{width:100%;height:100%;object-fit:cover}.pcover.fit img{object-fit:contain}
+.pinfo{display:flex;flex-direction:column;gap:22px}
+.chip{background:var(--c);color:var(--t);padding:10px 12px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.lede{margin:0;font-size:clamp(19px,1.8vw,24px);letter-spacing:-.03em;line-height:1.2;font-weight:500}
+dl{margin:0;border-top:1px solid var(--rule)}dl div{display:grid;grid-template-columns:8.5rem minmax(0,1fr);gap:12px;padding-block:9px;border-bottom:1px solid var(--rule);font-size:14px}
+dt{font-family:var(--mono);font-size:11px;text-transform:uppercase;letter-spacing:.04em;padding-top:2px}dd{margin:0}
+.pquote{margin:clamp(48px,6vw,90px) 0 0;font-size:clamp(30px,5vw,76px);font-weight:500;letter-spacing:-.055em;line-height:.95;max-width:18ch;text-wrap:balance}
+.ptext{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,44px);margin-top:clamp(48px,6vw,90px);border-top:2px solid var(--rule);padding-top:14px}
+.ptext h3{margin:0 0 12px}.ptext p{margin:0 0 12px;max-width:44ch}.ptext b{font-weight:600}
+.skills{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}.skills span{border:1px solid var(--ink);border-radius:99px;padding:4px 10px;font-size:13px}
+.gal-h{display:flex;justify-content:space-between;margin-top:clamp(48px,6vw,90px);padding-bottom:10px}
+.gal-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.gi{margin:0;aspect-ratio:16/9;overflow:hidden;background:#fff}.gi.full{grid-column:1/-1}.gi.tall{aspect-ratio:4/5}
+.gi button{display:block;width:100%;height:100%;cursor:zoom-in}.gi img{width:100%;height:100%;object-fit:contain;transition:transform .6s cubic-bezier(.2,.7,.1,1)}
+.gi.cover img{object-fit:cover}.gi button:hover img{transform:scale(1.02)}
+.lightbox{position:fixed;inset:0;z-index:50;background:rgba(18,18,17,.94);display:flex;align-items:center;justify-content:center;padding:16px;cursor:zoom-out}
+.lightbox[hidden]{display:none}.lightbox img{max-width:100%;max-height:100%;object-fit:contain}.lightbox .x{position:absolute;top:14px;right:16px;color:var(--paper)}
+.pnav{display:grid;grid-template-columns:1fr 1fr;border-top:2px solid var(--rule);margin-top:clamp(48px,6vw,90px)}
+.pnav a{padding-block:14px 30px;display:flex;flex-direction:column;gap:8px}.pnav a+a{text-align:right;border-left:2px solid var(--rule);padding-left:16px}
+.pnav b{font-size:clamp(22px,3vw,40px);font-weight:500;letter-spacing:-.045em;line-height:1}.pnav a:hover b{color:var(--dot)}
+@media(max-width:980px){.pbody,.ptext{grid-template-columns:1fr}}
+@media(max-width:620px){.phead{flex-direction:column-reverse;gap:10px}dl div{grid-template-columns:6.5rem minmax(0,1fr)}.pnav{grid-template-columns:1fr}.pnav a+a{border-left:0;border-top:2px solid var(--rule);padding-left:0;text-align:left}.gal-grid{grid-template-columns:1fr}}
+/* cv */
+.cv-head{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:clamp(20px,4vw,60px);align-items:end;border-top:2px solid var(--rule);padding-top:14px}
+.cv-head h1{margin:0;font-size:clamp(46px,8vw,128px);font-weight:500;letter-spacing:-.065em;line-height:.85}
+.cv-pos{margin:16px 0 0;font-size:clamp(19px,1.9vw,26px);letter-spacing:-.03em;line-height:1.15;font-weight:500;max-width:32ch}
+.cv-target{background:var(--dot);color:#fff;padding:14px 16px;display:flex;flex-direction:column;gap:8px}
+.cv-target p{margin:0;font-size:clamp(18px,1.7vw,23px);letter-spacing:-.03em;line-height:1.15;font-weight:500}
+.cv-target .cv-when{font-size:12px;border-top:1px solid rgba(255,255,255,.5);padding-top:8px;margin-top:2px}
+.cv-contact{display:flex;flex-wrap:wrap;gap:8px 28px;padding-block:12px;margin-top:18px;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}.cv-contact span{user-select:all}
+.cv-sec{display:grid;grid-template-columns:minmax(0,11rem) minmax(0,1fr);gap:clamp(16px,3vw,44px);border-top:2px solid var(--rule);padding-top:12px;margin-top:clamp(28px,3.5vw,48px)}
+.cv-sec h2{margin:4px 0 0}
+.cv-lead{margin:0;font-size:clamp(20px,2vw,28px);letter-spacing:-.035em;line-height:1.15;font-weight:500;max-width:42ch}
+.cv-item{display:grid;grid-template-columns:7rem minmax(0,1fr);gap:16px;padding-block:12px;border-bottom:1px solid var(--rule)}.cv-item:first-child{padding-top:0}
+.cv-date{padding-top:4px}.cv-item h3{margin:0;font-size:clamp(18px,1.6vw,21px);letter-spacing:-.03em;font-weight:500;line-height:1.2}
+.cv-item h3 i{font-style:normal;color:var(--mute);font-weight:400;margin-left:6px}.cv-item p{margin:6px 0 0;max-width:72ch;font-size:15px}
+.cv-item a{border-bottom:1px solid;white-space:nowrap}.cv-item a:hover{color:var(--dot)}
+.cv-skills{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}.cv-skills h3{margin:0 0 8px;padding-bottom:6px;border-bottom:1px solid var(--rule)}.cv-skills p{margin:0;font-size:15px;line-height:1.4}
+.atouts{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px 16px}
+.atouts li{border-top:1px solid var(--rule);padding-top:8px;font-size:15px;line-height:1.3;font-weight:500}
+.atouts li::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--dot);margin-right:8px;vertical-align:2px}
+.moods{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px;margin-top:14px}.moods img{aspect-ratio:4/5;object-fit:cover;width:100%;filter:grayscale(1) contrast(1.1);transition:filter .4s}.moods img:hover{filter:none}
+.cv-last{margin-bottom:clamp(40px,6vw,90px)}
+@media(max-width:980px){.cv-head,.cv-sec{grid-template-columns:1fr}.cv-skills{grid-template-columns:repeat(2,minmax(0,1fr))}.atouts{grid-template-columns:repeat(2,minmax(0,1fr))}.moods{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:620px){.cv-item{grid-template-columns:1fr;gap:4px}.atouts{grid-template-columns:1fr}}
+</style>
+
+<div class="peek" id="peek" aria-hidden="true"><img alt=""></div>
+<div class="lightbox" id="lb" hidden><button class="x mono" aria-label="fermer">fermer ×</button><img alt=""></div>
+<footer class="wrap mono"><span>© 2026 violette mathon</span><span>IUT Paris Rives de Seine</span></footer>
+
+<script>
+{
+// ——— Contenu : une fiche par projet. Pour ajouter un projet, copier une fiche. ———
+const PROJECTS = [
+ { id:"cloudoat", short:"On × Oatly", title:"Cloudoat, le co-branding On × Oatly", color:"#8E9B7A", t:"#fff", fit:true,
+   tags:["stratégie marketing","packaging","réseaux sociaux"], cadre:"BUT Info-Com", year:"2026", team:"Projet de groupe (5 personnes)", tools:"",
+   type:"Co-branding",
+   lede:"Une boisson protéinée de récupération 100 % végétale, née de la rencontre entre une marque de running et une marque de lait d'avoine.",
+   quote:"« Plant-based protein drink. »",
+   brief:"Créer un co-branding entre deux marques de secteurs différents. Notre groupe a choisi On Running et Oatly, réunis autour du sport et de la récupération.",
+   role:[["Stratégie.","Un produit qui parle aux deux communautés : les coureurs de On et les consommateurs engagés d'Oatly."],["Packaging & affichage.","J'ai pris en charge le packaging, l'affichage et les réseaux sociaux : la semelle On dessinée sur la brique Oatly, et une saveur par couleur."],["Oral.","Personas, freins, message, signature, diffusion et dispositif de communication."]],
+   skills:["co-branding","stratégie marketing","packaging","affichage","réseaux sociaux","prise de parole"],
+   results:"Le produit CLOUDOAT en trois saveurs (oat, café latte, cacao), son packaging, son affichage et sa stratégie de communication présentée à l'oral.",
+   cover:"img/cloudoat/cover.jpg", gallery:["img/cloudoat/g1.jpg","img/cloudoat/g2.jpg"] },
+ { id:"rouje", short:"Rouje", title:"Rouje : les 10 ans de la marque", color:"#C8312B", t:"#fff",
+   tags:["influence","événementiel"], cadre:"Rouje Paris", year:"2026", team:"Stage, pôle influence & événementiel", tools:"",
+   type:"Stage de 1re année",
+   lede:"Trois mois au pôle influence et événementiel de Rouje, l'année où la marque a fêté ses 10 ans.",
+   quote:"",
+   brief:"Stage de mai à juillet 2026, au sein de l'équipe influence et événementiel de Rouje Paris.",
+   role:[["Influence.","Veille et sourcing d'influenceuses à l'international, gestion des giftings et suivi des campagnes."],["Événementiel.","Organisation de l'événement des 10 ans de la marque et accueil des influenceuses au Café en Rouje."],["Logistique.","Gestion des stocks et du showroom."]],
+   skills:["sourcing influence","gifting","suivi de campagne","événementiel","showroom"],
+   results:"L'événement des 10 ans de Rouje, des campagnes de gifting suivies de bout en bout, et un réseau d'influenceuses à l'international.",
+   cover:"img/rouje/cover.jpg", gallery:["img/rouje/g5.jpg","img/rouje/g2.jpg","img/rouje/g3.jpg","img/rouje/g1.jpg","img/rouje/g4.jpg"] },
+ { id:"granola", short:"Granola", title:"Granola, une nouvelle gamme à tartiner", color:"#2F6DB1", t:"#fff", fit:true,
+   tags:["extension de gamme","packaging"], cadre:"BUT Info-Com", year:"2026", team:"", tools:"Photoshop, IA",
+   type:"Extension de gamme",
+   lede:"Faire sortir Granola du rayon biscuits : une gamme de pâtes à tartiner aux couleurs de la marque LU.",
+   quote:"",
+   brief:"Imaginer une nouvelle gamme pour Granola et en concevoir les packagings, dans le respect de la charte de la marque.",
+   role:[["Concept.","Trois recettes : choco et éclats de biscuits ; choco, éclats de noisettes et biscuits ; choco, éclats de biscuits et caramel."],["Packaging.","Des étiquettes qui gardent le logo et le bleu Granola, avec un code couleur par recette et le label Harmony."]],
+   skills:["extension de gamme","packaging","charte graphique","Photoshop","IA générative"],
+   results:"Trois pots de pâte à tartiner prêts à entrer en rayon.",
+   cover:"img/granola/cover.jpg", gallery:["img/granola/g2.jpg","img/granola/g3.jpg","img/granola/g4.jpg","img/granola/g5.jpg"] },
+ { id:"tupperware", short:"Tupperware", title:"Picku'p box, Tupperware × Monsieur Madame", color:"#E3BE4B", t:"#121211",
+   tags:["design produit","co-branding","3D"], cadre:"BUT Info-Com", year:"2026", team:"", tools:"Blender",
+   type:"Design produit",
+   lede:"Une boîte de pique-nique dont le couvercle en silicone sert aussi de manique.",
+   quote:"",
+   brief:"Imaginer un produit en co-branding entre Tupperware et l'univers Monsieur Madame, puis le modéliser en 3D.",
+   role:[["Concept.","Un objet double : la boîte qui transporte, le couvercle qui protège les mains du chaud."],["Modélisation 3D.","Modélisation, matières et rendus sous Blender."],["Mise en scène.","Une nappe vichy et une table de pique-nique pour raconter l'usage."]],
+   skills:["design produit","co-branding","Blender","rendu 3D"],
+   results:"Trois rendus 3D du produit en situation.",
+   cover:"img/tupperware/cover.jpg", gallery:["img/tupperware/g1.jpg","img/tupperware/g2.jpg","img/tupperware/g3.jpg","img/tupperware/g4.jpg"] },
+ { id:"selenee", short:"Sélénée", title:"Sélénée, un distributeur pensé pour les femmes", color:"#E8C7C0", t:"#121211", fit:true,
+   tags:["concept","naming","identité"], cadre:"BUT Info-Com", year:"2025", team:"", tools:"Photoshop, IA",
+   type:"Création d'un concept",
+   lede:"Un distributeur de protections hygiéniques en libre accès, doux et rassurant.",
+   quote:"",
+   brief:"Créer un concept de A à Z : le service, le nom, l'identité et l'objet.",
+   role:[["Naming & logo.","Un profil de femme coiffé d'un croissant de lune, une capitale à empattements, des tons rose poudré et gris."],["Objet.","Quatre compartiments (serviettes fines, épaisses, tampons), à 1 € ou par scan."]],
+   skills:["concept","naming","logo","design d'objet","IA générative"],
+   results:"Un nom, un logo et le design du distributeur.",
+   cover:"img/selenee/cover.jpg", gallery:["img/selenee/g1.jpg","img/selenee/g2.jpg","img/selenee/g3.jpg"] },
+ { id:"angele", short:"Angèle", title:"Brol, une pochette pour Angèle", color:"#E5333B", t:"#fff",
+   tags:["direction artistique","pochette"], cadre:"BUT Info-Com", year:"2025", team:"", tools:"Photoshop",
+   type:"Pochette vinyle",
+   lede:"Une nouvelle pochette pour l'album Brol d'Angèle, du vinyle au format streaming.",
+   quote:"",
+   brief:"Créer une pochette d'album pour une artiste et la décliner sur ses supports.",
+   role:[["Direction artistique.","Le profil d'Angèle posé sur une étoile géante, en rouge et rose."],["Déclinaisons.","Format vinyle avec son disque, et format carré pour les plateformes."]],
+   skills:["direction artistique","composition","Photoshop"],
+   results:"Une pochette vinyle et sa version streaming.",
+   cover:"img/angele/cover.jpg", gallery:["img/angele/g2.jpg","img/angele/g1.jpg"] },
+ { id:"arial", short:"Arial", title:"Affiche typographique : Arial", color:"#7C82D6", t:"#fff",
+   tags:["typographie","affiche"], cadre:"BUT Info-Com", year:"2025", team:"", tools:"InDesign, Photoshop",
+   type:"Affiche",
+   lede:"Une affiche consacrée à la police Arial, dessinée en 1982 par Robin Nicholas et Patricia Saunders.",
+   quote:"« aaa »",
+   brief:"Choisir une police et lui consacrer une affiche : son histoire, ses formes, ses glyphes.",
+   role:[["Recherche.","L'histoire d'Arial, police néo-grotesque pensée pour l'écran comme pour l'impression."],["Mise en page.","Le nom en colonne, l'alphabet, les chiffres, et trois « a » superposés en vert, bleu et rouge."]],
+   skills:["typographie","mise en page","InDesign","Photoshop"],
+   results:"Une affiche typographique et ses étapes de construction.",
+   cover:"img/arial/cover.jpg", gallery:["img/arial/g1.jpg"] },
+ { id:"sprite", short:"Sprite", title:"Deux logos pour Sprite", color:"#1E9E4A", t:"#fff", fit:true,
+   tags:["logo","identité"], cadre:"BUT Info-Com", year:"2025", team:"", tools:"Photoshop, IA",
+   type:"Création de logos",
+   lede:"Deux pistes pour faire évoluer le logo Sprite, testées sur toute la gamme.",
+   quote:"",
+   brief:"Proposer une évolution du logo d'une marque connue et la décliner sur ses produits.",
+   role:[["Piste 1.","Une mascotte citron qui tient sa bouteille, posée sur la typographie."],["Piste 2.","Des bulles qui s'échappent du i, en élément graphique."],["Déclinaisons.","Canette, bouteille en verre et bouteilles plastique."]],
+   skills:["logo","identité visuelle","packaging","IA générative"],
+   results:"Deux logos et leurs déclinaisons sur la gamme.",
+   cover:"img/sprite/cover.jpg", gallery:["img/sprite/g2.jpg","img/sprite/g1.jpg","img/sprite/g3.jpg","img/sprite/g4.jpg"] },
+ { id:"paloma", short:"Maison Paloma", title:"Maison Paloma (Chanel), au 19M", color:"#B79A80", t:"#fff",
+   tags:["luxe","savoir-faire"], cadre:"Chanel, le 19M", year:"2020", team:"Stage d'observation", tools:"",
+   type:"Stage d'observation",
+   lede:"Une immersion dans les ateliers de la Maison Paloma, au 19M, le lieu des métiers d'art de Chanel.",
+   quote:"",
+   brief:"Stage d'observation en décembre 2020, au sein de la Maison Paloma, au 19M.",
+   role:[["Atelier.","Observation du processus de patronnage et découverte de l'assemblage."],["Rencontres.","Échanges avec les couturières et les artisans."]],
+   skills:["luxe","métiers d'art","savoir-faire"],
+   results:"Une première approche des exigences du luxe et des savoir-faire, qui guide aujourd'hui mon projet.",
+   cover:"img/paloma/cover.jpg", gallery:["img/paloma/g1.jpg","img/paloma/g2.jpg","img/paloma/g3.jpg","img/paloma/g4.jpg"] }
+];
+const ABOUT = { bio:"étudiante en BUT information-communication, parcours publicité, à l'IUT Paris Rives de Seine.", em:"Stratégie de marque, influence et événementiel, de l'idée jusqu'à l'image.",
+ type:["Stratégie de marque","Co-branding","Influence","Événementiel","Concept","Packaging","Logo & identité","Affiche"],
+ skills:["Canva","Instagram","PowerPoint, Word"], skills2:["Photoshop, Illustrator, InDesign","Blender (3D)","IA générative"] };
+const MAIL="mathon.violette14@gmail.com", PHONE="07 81 81 48 03";
+
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const app=document.getElementById('app'), pad=n=>String(n).padStart(2,'0'), N=PROJECTS.length;
+const vars=p=>`--c:${p.color};--t:${p.t}`;
+let view="grid"; try{view=localStorage.getItem('vm-v')||"grid"}catch(e){}
+view="list";
+
+function tile(p,i){return `<a class="tile rv${p.fit?' fit':''}" style="${vars(p)};--d:${(i%3)*80}ms" href="#${p.id}"><div class="media"><img src="${p.cover}" alt="${esc(p.title)}" loading="lazy"></div><div class="cap mono"><b>${esc(p.short)}</b><span>${esc(p.tags.join(' · '))}</span></div></a>`}
+function strip(p,i){return `<a class="strip${i===0?' on':''}${p.fit?' fit':''}" style="${vars(p)}" href="#${p.id}"><div class="media"><img src="${p.cover}" alt="${esc(p.title)}"></div><div class="lab"><b>${esc(p.short)}</b><span class="mono">${esc(p.tags.join(' · '))}</span></div></a>`}
+function row(p,i){return `<a class="row" style="${vars(p)}" href="#${p.id}" data-img="${p.cover}"><span class="n">${pad(i+1)}</span><span class="sq"></span><span class="t">${esc(p.title)}</span><span class="tags mono">${p.tags.map(esc).join(' ')}</span><span class="cadre">${esc(p.cadre)}</span></a>`}
+function projects(){
+  if(view==="strips")return `<div class="strips">${PROJECTS.map(strip).join('')}</div>`;
+  if(view==="list")return `<div class="list">${PROJECTS.map(row).join('')}</div>`;
+  return `<div class="grid">${PROJECTS.map(tile).join('')}</div>`;
+}
+function index(){
+  return `<section class="hero"><div class="hero-meta mono"><p><b>portfolio</b> 2026 — 2027<br>paris</p><p class="r">étudiante en BUT information-communication,<br>parcours publicité<br>IUT Paris Rives de Seine</p></div>
+  <div class="namebox"><h1 class="name"><span><span class="kv">V</span>iolett<span class="le">e</span></span><span class="l2">Mathon<span class="dot"></span></span></h1><div class="portrait"><img src="img/portrait.jpg" alt="Portrait de Violette Mathon"></div></div></section>
+  <section id="projets"><div class="bar"><h2>projets<sup>(${pad(N)})</sup></h2></div><div id="plist">${projects()}</div></section>
+  <section class="about rv" id="apropos"><div><h2>à propos</h2><p class="bio">${esc(ABOUT.bio)} <em>${esc(ABOUT.em)}</em></p></div>
+   <div class="cols"><div><h3 class="mono">type</h3><ul>${ABOUT.type.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>
+   <div><h3 class="mono">skills</h3><ul>${ABOUT.skills.map(x=>`<li>${esc(x)}</li>`).join('')}</ul><ul class="m">${ABOUT.skills2.map(x=>`<li>${esc(x)}</li>`).join('')}</ul><p class="mono" style="color:var(--mute);margin:10px 0 0">en gris : en apprentissage</p></div></div></section>
+  <section class="contact rv" id="contact"><div><h3 class="mono">contact</h3><a class="mail" href="mailto:${MAIL}">${MAIL}</a></div>
+   <div class="side mono"><button class="copy" id="cp">copier l'email</button><span>${PHONE}</span><span>paris</span><span>linkedin : violette mathon</span></div></section>`;
+}
+function project(id){
+  const i=PROJECTS.findIndex(p=>p.id===id), p=PROJECTS[i], prev=PROJECTS[(i-1+N)%N], next=PROJECTS[(i+1)%N];
+  const rows=[["année",p.year],["cadre",p.cadre],["type",p.type],["équipe",p.team],["outils",p.tools]].filter(r=>r[1]);
+  const gal=p.gallery.map((g,k)=>`<figure class="gi${p.gallery.length%2&&k===p.gallery.length-1?' full':''}"><button data-src="${g}" aria-label="agrandir l'image ${k+1}"><img src="${g}" alt="${esc(p.title)}, image ${k+1}" loading="lazy"></button></figure>`).join('');
+  return `<div style="${vars(p)}"><div class="ptop mono"><a class="back" href="#index">(retour)</a><span>${pad(i+1)} / ${pad(N)}</span><span class="r">${esc(p.cadre)}</span></div>
+  <div class="phead"><h1>${esc(p.title)}</h1><div class="pnum"><i></i>${pad(i+1)}</div></div>
+  <div class="pbody"><div class="pcover${p.fit?' fit':''}"><img src="${p.gallery[0]}" alt="${esc(p.title)}"></div>
+   <div class="pinfo"><div class="chip mono"><span>${esc(p.tags.join(' · '))}</span><span>${esc(p.cadre)}</span></div><p class="lede">${esc(p.lede)}</p>
+   <dl>${rows.map(r=>`<div><dt>${r[0]}</dt><dd>${esc(r[1])}</dd></div>`).join('')}</dl></div></div>
+  ${p.quote?`<p class="pquote rv">${esc(p.quote)}</p>`:""}
+  <div class="ptext rv"><div><h3 class="mono">le brief</h3><p>${esc(p.brief)}</p></div>
+   <div><h3 class="mono">mon rôle & missions</h3>${p.role.map(r=>`<p><b>${esc(r[0])}</b> ${esc(r[1])}</p>`).join('')}<div class="skills">${p.skills.map(s=>`<span>${esc(s)}</span>`).join('')}</div></div>
+   <div><h3 class="mono">résultats & livrables</h3><p>${esc(p.results)}</p></div></div>
+  <div class="gal-h mono"><span>le projet en images</span><span>(${pad(p.gallery.length)})</span></div><div class="gal-grid">${gal}</div>
+  <nav class="pnav" aria-label="projets voisins"><a href="#${prev.id}"><span class="mono">← précédent</span><b>${esc(prev.short)}</b></a><a href="#${next.id}"><span class="mono">suivant →</span><b>${esc(next.short)}</b></a></nav></div>`;
+}
+function cv(){
+  return `<div class="ptop mono"><a class="back" href="#index">(retour)</a><span>curriculum vitae</span><span class="r">2026</span></div>
+  <div class="cv-head"><div><h1>violette mathon<span class="dot"></span></h1><p class="cv-pos">Étudiante en 2<sup>e</sup> année de BUT information-communication, parcours publicité, à l'IUT Paris Rives de Seine (Université Paris Cité).</p></div>
+   <div class="cv-target"><span class="mono">recherche</span><p>Stage en communication de marques de mode : influence, événementiel, relations presse.</p><span class="cv-when mono">dès le 1<sup>er</sup> avril 2027 · 3 mois</span></div></div>
+  <div class="cv-contact mono"><span>${MAIL}</span><span>${PHONE}</span><span>linkedin : violette mathon</span><span>paris</span></div>
+  <section class="cv-sec"><h2 class="mono">profil</h2><p class="cv-lead">Passionnée de mode, je me place du côté de la stratégie et de la gestion de projet : comprendre une marque, trouver l'idée, puis la faire exister auprès des bons publics.</p></section>
+  <section class="cv-sec"><h2 class="mono">expériences</h2><div>
+   <div class="cv-item"><span class="cv-date mono">2026</span><div><h3>Rouje Paris<i>Stage influence & événementiel · mai – juillet</i></h3><p>Veille et sourcing d'influenceuses à l'international, gestion des giftings, gestion des stocks et du showroom, organisation de l'événement des 10 ans de la marque, accueil des influenceuses au Café en Rouje. <a href="#rouje">voir le projet →</a></p></div></div>
+   <div class="cv-item"><span class="cv-date mono">2020</span><div><h3>Maison Paloma (Chanel), le 19M<i>Stage d'observation · décembre</i></h3><p>Observation du patronnage, découverte de l'assemblage, échanges avec les couturières et artisans. <a href="#paloma">voir le projet →</a></p></div></div></div></section>
+  <section class="cv-sec"><h2 class="mono">formation</h2><div>
+   <div class="cv-item"><span class="cv-date mono">2027 — 29</span><div><h3>CELSA<i>Objectif : L3 information-communication + master, parcours marque</i></h3></div></div>
+   <div class="cv-item"><span class="cv-date mono">2025 — 27</span><div><h3>IUT Paris Rives de Seine<i>BUT information-communication, parcours publicité</i></h3><p>Stratégie de communication, stratégie marketing, création publicitaire, gestion de projet. Université Paris Cité.</p></div></div>
+   <div class="cv-item"><span class="cv-date mono">2024 — 25</span><div><h3>Lycée Montaigne, Paris 6<i>Baccalauréat général, mention bien (15,8)</i></h3><p>Spécialités HGGSP, SES, AMC.</p></div></div></div></section>
+  <section class="cv-sec"><h2 class="mono">compétences</h2><div class="cv-skills">
+   <div><h3 class="mono">stratégie</h3><p>Stratégie de marque, co-branding, stratégie marketing, recommandation de communication.</p></div>
+   <div><h3 class="mono">création</h3><p>Concept, packaging, logo et identité, affiche, direction artistique.</p></div>
+   <div><h3 class="mono">pilotage</h3><p>Gestion de projet, influence, giftings, événementiel, showroom.</p></div>
+   <div><h3 class="mono">outils</h3><p>Canva, Instagram, PowerPoint, Word. En apprentissage : Photoshop, Illustrator, InDesign, Blender, IA générative.</p></div></div></section>
+  <section class="cv-sec"><h2 class="mono">qualités</h2><ul class="atouts">${["Autonomie","Travail en équipe","Sens des responsabilités","Compétences rédactionnelles","Implication","Gestion de projet"].map(x=>`<li>${x}</li>`).join('')}</ul></section>
+  <section class="cv-sec cv-last"><h2 class="mono">passions</h2><div><p class="cv-lead">La mode, des défilés aux musées ; la photographie ; le voyage.</p><div class="moods">${[1,2,3,4,5,6].map(n=>`<img src="img/passion/p${n}.jpg" alt="" loading="lazy">`).join('')}</div></div></section>`;
+}
+
+const io=('IntersectionObserver' in window)?new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:"0px 0px -8% 0px"}):null;
+function reveal(){document.querySelectorAll('.rv:not(.in)').forEach(el=>io?io.observe(el):el.classList.add('in'))}
+function route(){
+  const h=location.hash.slice(1)||"index";
+  const p=PROJECTS.find(x=>x.id===h);
+  app.innerHTML = p?project(h):h==="cv"?cv():index();
+  document.title = p?p.short+" — violette mathon.":h==="cv"?"cv — violette mathon.":"violette mathon.";
+  if(pending){const t=document.getElementById(pending);pending=null;if(t){t.scrollIntoView();reveal();return}}
+  if(!["projets","apropos","contact"].includes(h))window.scrollTo(0,0);
+  reveal();placePortrait();
+}
+function placePortrait(){const e=document.querySelector('.name .le'),pt=document.querySelector('.portrait'),nb=document.querySelector('.namebox');if(!e||!pt||!nb)return;const r=e.getBoundingClientRect(),b=nb.getBoundingClientRect();void 0}
+window.addEventListener('resize',placePortrait);if(document.fonts)document.fonts.ready.then(placePortrait);
+let pending=null;
+document.querySelectorAll('[data-go]').forEach(a=>a.addEventListener('click',e=>{const id=a.dataset.go;if((location.hash||"#index")==="#index"){e.preventDefault();document.getElementById(id)?.scrollIntoView({behavior:"smooth"})}else{pending=id}}));
+window.addEventListener('hashchange',route);
+
+app.addEventListener('click',async e=>{
+  const v=e.target.closest('[data-v]');
+  if(v){view=v.dataset.v;try{localStorage.setItem('vm-v',view)}catch(_){}document.getElementById('plist').innerHTML=projects();document.querySelectorAll('[data-v]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===view));reveal();return}
+  const g=e.target.closest('[data-src]');
+  if(g){lb.querySelector('img').src=g.dataset.src;lb.hidden=false;return}
+  if(e.target.id==='cp'){const b=e.target;try{await navigator.clipboard.writeText(MAIL);b.textContent='copié ✓'}catch(_){b.textContent='sélectionnez l\'adresse'}setTimeout(()=>b.textContent="copier l'email",1800)}
+});
+app.addEventListener('mouseover',e=>{const s=e.target.closest('.strip');if(s&&!s.classList.contains('on')){s.parentNode.querySelectorAll('.strip').forEach(x=>x.classList.toggle('on',x===s))}
+  const r=e.target.closest('.row');if(r){peek.querySelector('img').src=r.dataset.img;peek.classList.add('on')}});
+app.addEventListener('mouseout',e=>{if(e.target.closest('.row')&&!e.relatedTarget?.closest?.('.row'))peek.classList.remove('on')});
+app.addEventListener('mousemove',e=>{if(peek.classList.contains('on'))peek.style.transform=`translate(${e.clientX+18}px,${e.clientY-120}px)`});
+const peek=document.getElementById('peek'), lb=document.getElementById('lb');
+lb.addEventListener('click',()=>{lb.hidden=true});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')lb.hidden=true});
+const clock=document.getElementById('clock');
+function tick(){const d=new Date();clock.textContent=pad(d.getHours())+':'+pad(d.getMinutes())}
+tick();setInterval(tick,15000);
+route();
+}
+</script>
+</body>
+</html>
